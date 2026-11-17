@@ -89,7 +89,7 @@ int solve(Iterable<String> input, {List<Thing> initFirstFloor = const []}) {
     }
 
     for (final itemsToMove
-        in floorsState[elevatorAtFloor].subsets().iterable.where(
+        in floorsState[elevatorAtFloor].toSubsets().call().where(
           (list) => list.length == 1 || list.length == 2,
         )) {
       switch (itemsToMove) {

@@ -10,8 +10,8 @@ int solve(Iterable<String> input, {required int groups}) {
 
   for (var i = 1; i <= packages.length; i++) {
     if (packages
-            .combinations(i)
-            .iterable
+            .toCombinations(take: i)
+            .call()
             .where((list) => list.sum == splitSum)
             .map((list) => list.reduce((a, b) => a * b))
             .minOrNull

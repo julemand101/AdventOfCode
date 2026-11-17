@@ -77,10 +77,7 @@ String solveA(List<String> input, {required String scrambleInput}) {
 }
 
 String solveB(List<String> input, {required String scrambleInput}) {
-  for (final permutation in Permutations(
-    scrambleInput.length,
-    characters(scrambleInput),
-  )()) {
+  for (final permutation in scrambleInput.toPermutations().call()) {
     final password = permutation.join();
 
     if (solveA(input, scrambleInput: password) == scrambleInput) {

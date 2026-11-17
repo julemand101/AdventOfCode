@@ -22,7 +22,7 @@ dependencies:
   any_base: ^2.0.0
   crypto: ^3.0.0
   collection: ^1.19.0
-  trotter: ^2.2.0
+  trotter: ^3.0.0
 
 dev_dependencies:
   dart_husky: ^1.9.0
