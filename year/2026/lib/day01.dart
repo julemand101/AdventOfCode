@@ -1,11 +1,13 @@
 // --- Day 1: Dusty Shed ---
 // https://adventofcode.com/2026/day/1
 
+import 'package:collection/collection.dart';
+
 int solveA(Iterable<String> input) =>
-    solve(input).take(3).fold(1, (value, e) => value * e.key);
+    solve(input).reversed.take(3).fold(1, (value, e) => value * e.key);
 
 int solveB(Iterable<String> input) =>
-    solve(input).reversed.take(3).fold(1, (value, e) => value * e.key);
+    solve(input).take(3).fold(1, (value, e) => value * e.key);
 
 List<MapEntry<int, int>> solve(Iterable<String> input) {
   final map = <int, int>{};
@@ -14,5 +16,5 @@ List<MapEntry<int, int>> solve(Iterable<String> input) {
     map.update(value, (i) => i + 1, ifAbsent: () => 1);
   }
 
-  return [...map.entries]..sort((e1, e2) => e2.value.compareTo(e1.value));
+  return map.entries.sortedBy((e) => e.value);
 }
