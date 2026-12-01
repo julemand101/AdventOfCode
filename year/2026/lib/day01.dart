@@ -1,33 +1,18 @@
-// Copy of 2025-01 in preparation for the real 2026-01
+// --- Day 1: Dusty Shed ---
+// https://adventofcode.com/2026/day/1
 
-int solveA(Iterable<String> input) {
-  var pos = 50;
-  var count = 0;
+int solveA(Iterable<String> input) =>
+    solve(input).take(3).fold(1, (value, e) => value * e.key);
 
-  for (final distance in input.map(parse)) {
-    if ((pos = (pos + distance) % 100) == 0) {
-      count++;
-    }
+int solveB(Iterable<String> input) =>
+    solve(input).reversed.take(3).fold(1, (value, e) => value * e.key);
+
+List<MapEntry<int, int>> solve(Iterable<String> input) {
+  final map = <int, int>{};
+
+  for (final value in input.map(int.parse)) {
+    map.update(value, (i) => i + 1, ifAbsent: () => 1);
   }
 
-  return count;
-}
-
-int solveB(Iterable<String> input) {
-  var pos = 50;
-  var count = 0;
-
-  for (final distance in input.map(parse)) {
-    final temp = pos + distance;
-
-    count += temp.abs() ~/ 100 + ((pos != 0 && temp <= 0) ? 1 : 0);
-    pos = temp % 100;
-  }
-
-  return count;
-}
-
-int parse(String input) {
-  final value = int.parse(input.substring(1));
-  return input.startsWith('L') ? -1 * value : value;
+  return [...map.entries]..sort((e1, e2) => e2.value.compareTo(e1.value));
 }
