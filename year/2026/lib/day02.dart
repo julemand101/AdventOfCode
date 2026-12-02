@@ -20,24 +20,18 @@ int solveA(String input) {
 }
 
 int solveB(String input) {
-  final map = <String, int>{};
-
-  for (final letter in input.split('')) {
-    map.update(letter, (i) => i + 1, ifAbsent: () => 1);
-  }
-
+  final unusedLetters = input.split('');
   final newProgram = StringBuffer();
   var currentRobotPosition = 'r';
 
-  while (newProgram.length != input.length) {
+  while (unusedLetters.isNotEmpty) {
     var index = waypoints.indexOf(currentRobotPosition, amountOfColors);
 
     for (var i = 0; i < amountOfColors; i++) {
       final letter = waypoints[index - i];
 
-      if ((map[letter] ?? 0) > 0) {
+      if (unusedLetters.remove(letter)) {
         newProgram.write(letter);
-        map.update(letter, (i) => i - 1);
         currentRobotPosition = letter;
         break;
       }
