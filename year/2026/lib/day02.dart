@@ -30,7 +30,8 @@ int solveB(String input) {
     for (var i = 0; i < amountOfColors; i++) {
       final letter = waypoints[index - i];
 
-      if (unusedLetters.remove(letter)) {
+      if (unusedLetters.lastIndexOf(letter) case final pos when pos != -1) {
+        unusedLetters.removeAt(pos);
         newProgram.write(letter);
         currentRobotPosition = letter;
         break;
