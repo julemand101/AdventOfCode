@@ -284,7 +284,7 @@ void main() {
     });
 
     test('Solution', () {
-      expect(solveB(input), equals(-1));
+      expect(solveB(input), equals(906));
     }, tags: 'data');
-  }, skip: true);
+  });
 }
