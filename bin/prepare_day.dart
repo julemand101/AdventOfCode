@@ -71,6 +71,7 @@ void main() {
         equals(-1),
       );
     });
+
     test('Solution', () {
       expect(solveA(input), equals(-1));
     }, tags: 'data');
