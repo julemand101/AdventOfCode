@@ -82,7 +82,7 @@ b?g??
     });
 
     test('Solution', () {
-      expect(solveB(input), equals(-1));
+      expect(solveB(input), equals(1749));
     }, tags: 'data');
-  }, skip: true);
+  });
 }
