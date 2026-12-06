@@ -16,4 +16,14 @@ void main() {
       expect(solveA(input), equals(26346));
     });
   });
+
+  group('Part Two', () {
+    test('Example 1', () {
+      expect(solveB(r'[9] [*9] [/2] [1->9] [oct] [bksp]'), equals(35332647));
+    });
+
+    test('Solution', () {
+      expect(solveB(input), equals(39894698));
+    });
+  });
 }

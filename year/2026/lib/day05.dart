@@ -6,13 +6,12 @@ import 'package:collection/collection.dart';
 typedef UnusualButtonOperation = int Function(int value);
 
 int solveA(String input) {
-  List<UnusualButtonOperation> operations = [
+  final operations = [
     for (final operation in input.split(' ')) parse(operation),
   ];
-
   final values = <int>{};
 
-  for (final operation1 in operations.where((operation) => operation(0) != 0)) {
+  for (final operation1 in operations) {
     final v1 = operation1(0);
     values.add(v1);
 
@@ -30,12 +29,37 @@ int solveA(String input) {
   return values.sum;
 }
 
+int solveB(String input) {
+  final operations = [
+    for (final operation in input.split(' ')) parse(operation),
+  ];
+  final values = <int>{};
+
+  for (final operation in operations) {
+    check(operation(0), operations, values);
+  }
+
+  return values.sum;
+}
+
+void check(
+  int value,
+  List<UnusualButtonOperation> operations,
+  Set<int> values,
+) {
+  if (values.add(value)) {
+    for (final operation in operations) {
+      check(operation(value), operations, values);
+    }
+  }
+}
+
 UnusualButtonOperation parse(String input) {
   if (input.contains('*')) {
     // [*A]
     final a = int.parse(input.substring(2, 3));
 
-    return (i) => i * a;
+    return (i) => limit(i * a, i);
   } else if (input.contains('/')) {
     // [/A]
     final a = int.parse(input.substring(2, 3));
@@ -49,7 +73,7 @@ UnusualButtonOperation parse(String input) {
     return (i) => int.parse(i.toString().replaceAll(a, b));
   } else if (input == '[oct]') {
     // [oct]
-    return (i) => int.parse(i.toRadixString(8));
+    return (i) => limit(int.parse(i.toRadixString(8)), i);
   } else if (input == '[bksp]') {
     // [bksp]
     return (i) {
@@ -61,6 +85,9 @@ UnusualButtonOperation parse(String input) {
     // [A]
     final a = int.parse(input.substring(1, 2));
 
-    return (i) => i == 0 ? a : int.parse('$i$a');
+    return (i) => i == 0 ? a : limit(int.parse('$i$a'), i);
   }
 }
+
+int limit(int newValue, int oldValue) =>
+    newValue.toString().length > 4 ? oldValue : newValue;
