@@ -28,7 +28,7 @@ void main() {
     });
 
     test('Solution', () {
-      expect(solveA(input), equals(-1));
+      expect(solveA(input), equals(1552));
     }, tags: 'data');
-  }, skip: true);
+  });
 }
