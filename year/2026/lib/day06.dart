@@ -48,17 +48,13 @@ int solveA(Iterable<String> input) {
       if (light.connectedLights.isEmpty) {
         break loop;
       }
-      if (light.connectedLights.length > 1) {
-        print('${light.id} => ${light.connectedLights.map((l) => l.id)}');
-      }
 
-      newRow.add(light.connectedLights.first..removeConnectedLight(light));
-    }
+      final connectedLight = light.connectedLights.first;
 
-    for (final a in newRow) {
-      for (final b in newRow.where((l) => l != a)) {
-        a.removeConnectedLight(b);
+      if (newRow.isNotEmpty) {
+        newRow.last.removeConnectedLight(connectedLight);
       }
+      newRow.add(connectedLight..removeConnectedLight(light));
     }
 
     grid.add(newRow);
